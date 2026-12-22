@@ -3,7 +3,14 @@
 
 """Build Rift Store's fixed GX artwork and glyph atlas."""
 
-from itertools import batched
+try:
+    from itertools import batched
+except ImportError:
+    from itertools import islice
+    def batched(iterable, n):
+        it = iter(iterable)
+        while batch := tuple(islice(it, n)):
+            yield batch
 from pathlib import Path
 import sys
 
